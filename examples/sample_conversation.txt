@@ -1,0 +1,76 @@
+===============================================================================
+                    GYDE VOICE AI AGENT - SAMPLE CONVERSATION
+===============================================================================
+
+This is an example of a successful cross-sell conversation with the AI agent.
+
+Client: Maria Garcia (C001)
+- Has ACA health insurance (Blue Shield Silver 70)
+- No dental coverage
+- No vision coverage
+
+-------------------------------------------------------------------------------
+
+Agent: Hi, this is Alex calling from Gyde Insurance Services. May I speak with
+       Maria Garcia?
+
+User:  Yes, this is Maria.
+
+Agent: Hi Maria! Thanks for taking my call. I'm reaching out because you're a
+       valued client with your Blue Shield health plan, and I wanted to let you
+       know about some additional coverage options that could really complement
+       what you already have. Do you have a moment?
+
+User:  Sure, what is it about?
+
+Agent: Great! I noticed you have excellent health coverage, but you might benefit
+       from adding dental and vision insurance. Many of our clients find these
+       really valuable - for example, our dental plan starts at just $25 a month
+       and includes two free cleanings per year. Would you like to hear more about
+       the options?
+
+User:  How much does the vision plan cost?
+
+Agent: Our Basic Vision plan is very affordable at just $12 per month. It covers
+       your annual eye exam at 100%, gives you a $130 allowance for frames, and
+       your lenses are fully covered. We also have a Premium Vision option at $22
+       per month with higher allowances. Would either of those work for you?
+
+User:  That sounds reasonable. What about the dental again?
+
+Agent: Absolutely! We have two dental plans. The Essential plan is $25 per month
+       with a $1,000 annual maximum - it covers preventive care like cleanings
+       at 100%, basic procedures at 80%, and major work at 50%. The Complete
+       Dental Plus is $45 per month with better coverage and a $2,000 annual
+       maximum. Both include two free cleanings per year.
+
+User:  I think I might be interested in both. What's the next step?
+
+Agent: That's great to hear, Maria! The best next step would be for me to schedule
+       a brief call with one of our licensed insurance brokers. They can walk you
+       through all the details, answer any specific questions, and help you enroll
+       if you decide to move forward. Would tomorrow work for you? I have morning,
+       afternoon, or evening slots available.
+
+User:  Tomorrow afternoon works.
+
+Agent: I've scheduled your appointment for tomorrow afternoon at 2:00 PM. A
+       licensed broker will call you to discuss the dental and vision options
+       in detail. Your confirmation number is APT-1001. Is there anything else
+       I can help you with today?
+
+User:  No, that's all. Thanks!
+
+Agent: You're very welcome, Maria! Thank you for your time today. The broker will
+       call you tomorrow at 2:00 PM. Have a wonderful day!
+
+-------------------------------------------------------------------------------
+
+OUTCOME: Appointment scheduled successfully
+- Date: Tomorrow, 2:00 PM
+- Type: Dental/Vision Consultation
+- Confirmation: APT-1001
+
+===============================================================================
+                          END OF SAMPLE CONVERSATION
+===============================================================================

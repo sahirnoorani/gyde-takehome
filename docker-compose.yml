@@ -1,0 +1,58 @@
+services:
+  # PostgreSQL database
+  postgres:
+    image: postgres:15-alpine
+    container_name: gyde-postgres
+    environment:
+      POSTGRES_DB: gyde
+      POSTGRES_USER: gyde
+      POSTGRES_PASSWORD: gyde_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gyde -d gyde"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Database initialization (runs once)
+  db-init:
+    build: .
+    container_name: gyde-db-init
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: gyde
+      POSTGRES_USER: gyde
+      POSTGRES_PASSWORD: gyde_dev_password
+    command: >
+      sh -c "python -c 'from src.db import init_db; init_db()' && python scripts/seed.py"
+    restart: "no"
+
+  # Conversation Worker (Voice Agent)
+  conversation-worker:
+    build: .
+    container_name: gyde-conversation-worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: gyde
+      POSTGRES_USER: gyde
+      POSTGRES_PASSWORD: gyde_dev_password
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+    stdin_open: true
+    tty: true
+    command: python demo.py --text-only --client ${CLIENT_ID:-C001}
+
+volumes:
+  postgres_data:
